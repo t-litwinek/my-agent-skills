@@ -1,0 +1,3 @@
+# Exportify Spotify CSV/ZIP exports (may contain personal Spotify user IDs)
+*.csv
+*.zip
