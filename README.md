@@ -10,19 +10,39 @@ Practical, harness-agnostic Agent Skills for organizing media, files, and everyd
 
 ## Installation
 
-### Using the Skills CLI
+### Using the Skills CLI (`npx skills`)
 
 ```bash
+# Interactive
 npx skills add t-litwinek/my-agent-skills
+
+# Non-interactive (recommended for agents/scripts) — global install
+npx skills add t-litwinek/my-agent-skills --skill spotify-playlist-organizer -g -y
+
+# Non-interactive — current project only
+npx skills add t-litwinek/my-agent-skills --skill spotify-playlist-organizer -y
+```
+
+### Using the GitHub CLI (`gh skill`)
+
+```bash
+gh skill install t-litwinek/my-agent-skills spotify-playlist-organizer
 ```
 
 ### Manual installation
 
-Copy any folder from `skills/` into your agent's skills directory:
+Copy the **entire** skill folder from `skills/<skill-name>/` (including its `references/` subfolder — do not copy only `SKILL.md`) into your agent's skills directory:
 
-- **Antigravity / universal:** `.agents/skills/<skill-name>/`
-- **Claude Code:** `.claude/skills/<skill-name>/` (or `~/.claude/skills/<skill-name>/`)
-- **Cursor:** `.cursor/skills/<skill-name>/` (or `.agents/skills/<skill-name>/`)
+| Agent | Project scope | Global (user) scope |
+| :--- | :--- | :--- |
+| **Universal** (Antigravity, Codex, Cursor, etc.) | `.agents/skills/<skill-name>/` | `~/.agents/skills/<skill-name>/` |
+| **Antigravity** | `.agents/skills/<skill-name>/` | `~/.gemini/config/skills/<skill-name>/` |
+| **Claude Code** | `.claude/skills/<skill-name>/` | `~/.claude/skills/<skill-name>/` |
+| **Cursor** | `.cursor/skills/<skill-name>/` | `~/.cursor/skills/<skill-name>/` |
+
+### Claude.ai / Claude Desktop (`.zip` upload)
+
+Download the pre-packaged `<skill-name>.zip` from [GitHub Releases](https://github.com/t-litwinek/my-agent-skills/releases) and upload it under **Settings → Customize → Skills**.
 
 ## License
 
